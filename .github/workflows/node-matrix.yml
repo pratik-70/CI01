@@ -1,14 +1,31 @@
-name: Node Matrix
-on:
-  push:
-    branches: [ main ]
+# name: Node Matrix
+# on:
+#   push:
+#     branches: [ main ]
+# jobs:
+#   test:
+#     runs-on: ubuntu-latest
+#     strategy:
+#       matrix:
+#         node-version:
+#           - "18"
+#           - "20"
+#     steps:
+#       - run: echo "Active Node.js version: ${{ matrix.node-version }}"
+
+
+name: Q3 Node Matrix
+
+on: [push]
+
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version:
-          - "18"
-          - "20"
+        node-version: [18, 20]
     steps:
-      - run: echo "Active Node.js version: ${{ matrix.node-version }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: node -v
