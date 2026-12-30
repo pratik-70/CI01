@@ -1,0 +1,10 @@
+name: Node Matrix
+on: [ push ]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [ '18', '20' ]
+    steps:
+      - run: echo "Active Node.js version: ${{ matrix.node-version }}"
