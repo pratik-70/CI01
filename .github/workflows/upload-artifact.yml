@@ -1,0 +1,11 @@
+name: Upload Artifact
+on: [ push ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: date > build.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-metadata
+          path: build.txt
